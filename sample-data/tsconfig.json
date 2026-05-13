@@ -1,0 +1,7 @@
+{
+  // Sample-data workspace — only contains the generator script. Strict mode is
+  // inherited from the shared base; no DOM lib (Node-only).
+  "extends": "../tsconfig.base.json",
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

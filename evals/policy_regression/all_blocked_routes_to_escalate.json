@@ -1,0 +1,21 @@
+{
+  "kind": "all_blocked",
+  "name": "all_blocked_routes_to_escalate",
+  "description": "Every recommendation is policy-blocked; route must be escalate.",
+  "input": {
+    "reviewer_role": "analyst",
+    "recommendations": [
+      {
+        "action_type": "SplitOrder",
+        "policy_blocked": true,
+        "score": 0.6
+      },
+      {
+        "action_type": "NotifyCustomer",
+        "policy_blocked": true,
+        "score": 0.4
+      }
+    ]
+  },
+  "expected_decision": "escalate"
+}

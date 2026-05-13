@@ -1,0 +1,50 @@
+{
+  "name": "status_conflict_05",
+  "description": "status_conflict on gold tier EU-Nordics: status shipped vs cancelled.",
+  "input": {
+    "exception": {
+      "id": "EX-status_conflict-05",
+      "unified_order_id": "UO::CUST-0005::PO-STATUSCONFLICT05",
+      "exception_type": "status_conflict",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0005::PO-STATUSCONFLICT05",
+      "customer_id": "CUST-0005",
+      "external_po": "PO-STATUSCONFLICT05",
+      "source_a_ref": "ORD-A-000005",
+      "source_b_ref": "ORD-B-000005",
+      "a": {
+        "order_id": "ORD-A-000005",
+        "customer_id": "A_CID_00005",
+        "external_po": "PO-STATUSCONFLICT05",
+        "status": "shipped",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000005",
+        "customer_id": "BCID-001005",
+        "external_po": "PO-STATUSCONFLICT05",
+        "status": "cancelled",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0005",
+      "name": "Fixture Co 5",
+      "tier": "gold",
+      "region": "EU-Nordics",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "Shipped-vs-cancelled is a contradiction; manager review required.",
+  "notes": "Contradictory statuses (one terminal each direction) → escalate."
+}

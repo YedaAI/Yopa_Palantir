@@ -1,0 +1,50 @@
+{
+  "name": "status_conflict_03",
+  "description": "status_conflict on platinum tier NA-West: status delivered vs in_fulfillment.",
+  "input": {
+    "exception": {
+      "id": "EX-status_conflict-03",
+      "unified_order_id": "UO::CUST-0003::PO-STATUSCONFLICT03",
+      "exception_type": "status_conflict",
+      "severity": "high",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0003::PO-STATUSCONFLICT03",
+      "customer_id": "CUST-0003",
+      "external_po": "PO-STATUSCONFLICT03",
+      "source_a_ref": "ORD-A-000003",
+      "source_b_ref": "ORD-B-000003",
+      "a": {
+        "order_id": "ORD-A-000003",
+        "customer_id": "A_CID_00003",
+        "external_po": "PO-STATUSCONFLICT03",
+        "status": "delivered",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000003",
+        "customer_id": "BCID-001003",
+        "external_po": "PO-STATUSCONFLICT03",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0003",
+      "name": "Fixture Co 3",
+      "tier": "platinum",
+      "region": "NA-West",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "Platinum tier with delivery conflict; manager handles customer outreach.",
+  "notes": "High severity + platinum → escalate per logic/escalate_or_approve rule 3."
+}

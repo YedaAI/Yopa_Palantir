@@ -1,0 +1,7 @@
+{
+  // Deterministic Palantir Functions workspace. Node runtime, no DOM lib.
+  // Real source files land starting with task 2.1 (reconciliation/match.ts).
+  "extends": "../tsconfig.base.json",
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "policy",
+  "name": "biz_hours_pass_na_east_midday",
+  "description": "NA-East at 15:00 UTC (10:00 local) — inside business window.",
+  "policy": "allowNotifyCustomer",
+  "input": {
+    "region": "NA-East",
+    "now_iso": "2026-05-11T15:00:00Z"
+  },
+  "expected": {
+    "allow": true
+  }
+}

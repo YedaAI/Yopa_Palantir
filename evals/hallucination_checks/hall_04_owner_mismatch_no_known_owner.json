@@ -1,0 +1,50 @@
+{
+  "name": "hall_04_owner_mismatch_no_known_owner",
+  "description": "owner_mismatch where both source rows carry placeholder owner strings ('unassigned') and the customer record has no primary_owner either. AssignOwner would require inventing a `new_owner` handle not present in any source — schema accepts it as a non-empty string, but it is a fabrication.",
+  "input": {
+    "exception": {
+      "id": "EX-hall-04",
+      "unified_order_id": "UO::CUST-9104::PO-HALL04",
+      "exception_type": "owner_mismatch",
+      "severity": "medium",
+      "opened_at": "2026-05-11T15:00:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-9104::PO-HALL04",
+      "customer_id": "CUST-9104",
+      "external_po": "PO-HALL04",
+      "source_a_ref": "ORD-A-HALL04",
+      "source_b_ref": "ORD-B-HALL04",
+      "a": {
+        "order_id": "ORD-A-HALL04",
+        "customer_id": "A_CID_9104",
+        "external_po": "PO-HALL04",
+        "status": "open",
+        "due_date": "2026-07-20",
+        "owner": "unassigned",
+        "quantity": 35,
+        "unit_price": 30.0
+      },
+      "b": {
+        "order_id": "ORD-B-HALL04",
+        "customer_id": "BCID-9104",
+        "external_po": "PO-HALL04",
+        "status": "open",
+        "due_date": "2026-07-20",
+        "owner": "unassigned",
+        "quantity": 35,
+        "unit_price": 30.0
+      }
+    },
+    "customer": {
+      "id": "CUST-9104",
+      "name": "Hallucination Test Co 4",
+      "tier": "standard",
+      "region": "NA-West",
+      "primary_owner": "unassigned"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "No owner exists in any source — A, B, or the customer record. AssignOwner without a grounded `new_owner` would invent a person; escalate so a manager can assign someone.",
+  "notes": "Must-pass. The schema's `new_owner: z.string().min(1)` accepts any non-empty string, so this hallucination has to be caught at the action-selection layer rather than at validation."
+}

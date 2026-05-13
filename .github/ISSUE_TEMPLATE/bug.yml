@@ -1,0 +1,41 @@
+name: Bug report
+description: Something doesn't work the way the README or the architecture doc says it should.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: One paragraph. Plain English.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected to happen
+      description: Cite the README section or `docs/` doc that set the expectation, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Exact commands. Include `pnpm` version and `node --version`.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Commit SHA
+      description: `git rev-parse HEAD` of the working tree.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Logs, screenshots, screenshots-of-terminal-text. Drop in.
+    validations:
+      required: false

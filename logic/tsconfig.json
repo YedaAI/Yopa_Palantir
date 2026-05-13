@@ -1,0 +1,7 @@
+{
+  // Logic workspace — schemas only. Spec/prompt markdown lives alongside but
+  // is not part of the typecheck set.
+  "extends": "../tsconfig.base.json",
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

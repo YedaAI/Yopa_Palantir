@@ -1,0 +1,50 @@
+{
+  "name": "due_date_risk_01",
+  "description": "due_date_risk on standard tier NA-East: due_date 2026-04-20 vs 2026-06-01.",
+  "input": {
+    "exception": {
+      "id": "EX-due_date_risk-01",
+      "unified_order_id": "UO::CUST-0011::PO-DUEDATE_RISK01",
+      "exception_type": "due_date_risk",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0011::PO-DUEDATE_RISK01",
+      "customer_id": "CUST-0011",
+      "external_po": "PO-DUEDATE_RISK01",
+      "source_a_ref": "ORD-A-000011",
+      "source_b_ref": "ORD-B-000011",
+      "a": {
+        "order_id": "ORD-A-000011",
+        "customer_id": "A_CID_00011",
+        "external_po": "PO-DUEDATE_RISK01",
+        "status": "in_fulfillment",
+        "due_date": "2026-04-20",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000011",
+        "customer_id": "BCID-001011",
+        "external_po": "PO-DUEDATE_RISK01",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0011",
+      "name": "Fixture Co 11",
+      "tier": "standard",
+      "region": "NA-East",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "UpdateDueDate",
+  "expected_rationale": "Source A date is in the past; update to a forward-looking date.",
+  "notes": "Past-due-correction with low tier; UpdateDueDate is the obvious move."
+}

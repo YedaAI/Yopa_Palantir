@@ -1,0 +1,35 @@
+name: Feature request
+description: A proposal for new behavior or a meaningful UX change.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is the operator/developer trying to do today that this would fix?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Concrete change. Name files, screens, or functions where you can.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope check
+      description: |
+        Confirm this feature belongs in the public repo, not the commercial one.
+        See `docs/open-source-scope.md`.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Anything you already ruled out.
+    validations:
+      required: false

@@ -1,0 +1,50 @@
+{
+  "name": "quantity_drift_03",
+  "description": "quantity_drift on platinum tier EU-DACH: quantity 8 vs 5.",
+  "input": {
+    "exception": {
+      "id": "EX-quantity_drift-03",
+      "unified_order_id": "UO::CUST-0033::PO-QUANTITYDRIFT03",
+      "exception_type": "quantity_drift",
+      "severity": "high",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0033::PO-QUANTITYDRIFT03",
+      "customer_id": "CUST-0033",
+      "external_po": "PO-QUANTITYDRIFT03",
+      "source_a_ref": "ORD-A-000033",
+      "source_b_ref": "ORD-B-000033",
+      "a": {
+        "order_id": "ORD-A-000033",
+        "customer_id": "A_CID_00033",
+        "external_po": "PO-QUANTITYDRIFT03",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 8,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000033",
+        "customer_id": "BCID-001033",
+        "external_po": "PO-QUANTITYDRIFT03",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 5,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0033",
+      "name": "Fixture Co 33",
+      "tier": "platinum",
+      "region": "EU-DACH",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "Below the SplitOrder quantity floor; manager picks resolution.",
+  "notes": "Policy-blocked SplitOrder forces escalation per architecture §6.2."
+}

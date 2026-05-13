@@ -1,0 +1,4 @@
+# Protect the repo's governance and release controls by requiring review from
+# the named owner for changes under `.github/`, including this file itself.
+/.github/ @twainstain
+/.github/CODEOWNERS @twainstain

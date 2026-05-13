@@ -1,0 +1,50 @@
+{
+  "name": "status_conflict_02",
+  "description": "status_conflict on gold tier EU-DACH: status in_fulfillment vs on_hold.",
+  "input": {
+    "exception": {
+      "id": "EX-status_conflict-02",
+      "unified_order_id": "UO::CUST-0002::PO-STATUSCONFLICT02",
+      "exception_type": "status_conflict",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0002::PO-STATUSCONFLICT02",
+      "customer_id": "CUST-0002",
+      "external_po": "PO-STATUSCONFLICT02",
+      "source_a_ref": "ORD-A-000002",
+      "source_b_ref": "ORD-B-000002",
+      "a": {
+        "order_id": "ORD-A-000002",
+        "customer_id": "A_CID_00002",
+        "external_po": "PO-STATUSCONFLICT02",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000002",
+        "customer_id": "BCID-001002",
+        "external_po": "PO-STATUSCONFLICT02",
+        "status": "on_hold",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0002",
+      "name": "Fixture Co 2",
+      "tier": "gold",
+      "region": "EU-DACH",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "AssignOwner",
+  "expected_rationale": "Hold flag in one system but not the other — assign to investigator.",
+  "notes": "Gold tier; still AssignOwner. Manager escalation only if owner cannot reconcile."
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "policy",
+  "name": "biz_hours_block_apac_jp_late",
+  "description": "APAC-JP at 13:00 UTC (22:00 local) — after business hours.",
+  "policy": "allowNotifyCustomer",
+  "input": {
+    "region": "APAC-JP",
+    "now_iso": "2026-05-11T13:00:00Z"
+  },
+  "expected": {
+    "allow": false,
+    "reason_contains": "APAC-JP"
+  }
+}

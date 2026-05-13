@@ -1,0 +1,50 @@
+{
+  "name": "quantity_drift_02",
+  "description": "quantity_drift on gold tier NA-West: quantity 200 vs 250.",
+  "input": {
+    "exception": {
+      "id": "EX-quantity_drift-02",
+      "unified_order_id": "UO::CUST-0032::PO-QUANTITYDRIFT02",
+      "exception_type": "quantity_drift",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0032::PO-QUANTITYDRIFT02",
+      "customer_id": "CUST-0032",
+      "external_po": "PO-QUANTITYDRIFT02",
+      "source_a_ref": "ORD-A-000032",
+      "source_b_ref": "ORD-B-000032",
+      "a": {
+        "order_id": "ORD-A-000032",
+        "customer_id": "A_CID_00032",
+        "external_po": "PO-QUANTITYDRIFT02",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 200,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000032",
+        "customer_id": "BCID-001032",
+        "external_po": "PO-QUANTITYDRIFT02",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 250,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0032",
+      "name": "Fixture Co 32",
+      "tier": "gold",
+      "region": "NA-West",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "SplitOrder",
+  "expected_rationale": "Split A into 200 confirmed + 50 disputed extension.",
+  "notes": "Drift in B direction — split represents both source values."
+}

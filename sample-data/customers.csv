@@ -1,0 +1,76 @@
+id,name,tier,region,primary_owner,source_a_customer_id,source_b_customer_id
+CUST-0001,Zieme - Legros,standard,NA-East,jordan.lopez,A_CID_00001,BCID-001000
+CUST-0002,O'Keefe - Marquardt,gold,NA-West,jordan.lopez,A_CID_00002,BCID-001001
+CUST-0003,Lemke - White,standard,EU-Nordics,noah.murphy,A_CID_00003,BCID-001002
+CUST-0004,"Bednar, Kris and Simonis",gold,EU-Nordics,lena.fischer,A_CID_00004,BCID-001003
+CUST-0005,Schamberger - Doyle,standard,NA-West,priya.patel,A_CID_00005,BCID-001004
+CUST-0006,Torp - Roberts,standard,APAC-JP,noah.murphy,A_CID_00006,BCID-001005
+CUST-0007,Bogisich and Sons,standard,EU-DACH,sara.bilal,A_CID_00007,BCID-001006
+CUST-0008,Brakus - Abbott,gold,APAC-JP,mei.wong,A_CID_00008,BCID-001007
+CUST-0009,Mante - Emmerich,platinum,NA-West,priya.patel,A_CID_00009,BCID-001008
+CUST-0010,Upton and Sons,standard,NA-East,lena.fischer,A_CID_00010,BCID-001009
+CUST-0011,Greenholt LLC,platinum,EU-DACH,sara.bilal,A_CID_00011,BCID-001010
+CUST-0012,Schuppe Inc,gold,NA-West,tomas.rivera,A_CID_00012,BCID-001011
+CUST-0013,"Bernhard, Schmeler and Kerluke",standard,NA-West,priya.patel,A_CID_00013,BCID-001012
+CUST-0014,Huels - Thompson,standard,APAC-JP,jordan.lopez,A_CID_00014,BCID-001013
+CUST-0015,Strosin - Simonis,gold,EU-DACH,jordan.lopez,A_CID_00015,BCID-001014
+CUST-0016,Ziemann and Sons,standard,EU-Nordics,lena.fischer,A_CID_00016,BCID-001015
+CUST-0017,Franey Inc,standard,EU-DACH,mei.wong,A_CID_00017,BCID-001016
+CUST-0018,Denesik - Schoen,standard,NA-West,alex.kim,A_CID_00018,BCID-001017
+CUST-0019,Bogan and Sons,gold,NA-East,lena.fischer,A_CID_00019,BCID-001018
+CUST-0020,Bode and Sons,standard,NA-East,mei.wong,A_CID_00020,BCID-001019
+CUST-0021,"D'Amore, Johnston and Rolfson",standard,APAC-JP,noah.murphy,A_CID_00021,BCID-001020
+CUST-0022,Stroman - Doyle,gold,EU-DACH,priya.patel,A_CID_00022,BCID-001021
+CUST-0023,"Gleason, Price and Conroy",gold,EU-DACH,lena.fischer,A_CID_00023,BCID-001022
+CUST-0024,Franey - Zboncak,standard,EU-Nordics,priya.patel,A_CID_00024,BCID-001023
+CUST-0025,King Inc,gold,NA-West,sara.bilal,A_CID_00025,BCID-001024
+CUST-0026,"Murphy, Lebsack and Lehner",platinum,EU-DACH,alex.kim,A_CID_00026,BCID-001025
+CUST-0027,Rutherford - Satterfield,platinum,APAC-JP,jordan.lopez,A_CID_00027,BCID-001026
+CUST-0028,Feest LLC,gold,NA-East,priya.patel,A_CID_00028,BCID-001027
+CUST-0029,Lindgren - Hirthe,standard,APAC-JP,priya.patel,A_CID_00029,BCID-001028
+CUST-0030,Weissnat - Von,platinum,NA-West,alex.kim,A_CID_00030,BCID-001029
+CUST-0031,Wolf and Sons,standard,APAC-JP,lena.fischer,A_CID_00031,BCID-001030
+CUST-0032,O'Reilly Inc,gold,EU-DACH,jordan.lopez,A_CID_00032,BCID-001031
+CUST-0033,Graham - Mills,platinum,NA-East,mei.wong,A_CID_00033,BCID-001032
+CUST-0034,Effertz LLC,standard,NA-West,noah.murphy,A_CID_00034,BCID-001033
+CUST-0035,Bayer LLC,gold,APAC-JP,alex.kim,A_CID_00035,BCID-001034
+CUST-0036,"Nolan, Welch and Emard",standard,APAC-JP,alex.kim,A_CID_00036,BCID-001035
+CUST-0037,"Price, Schiller and Walker",gold,NA-West,tomas.rivera,A_CID_00037,BCID-001036
+CUST-0038,"Becker, Grady and Buckridge",gold,EU-Nordics,jordan.lopez,A_CID_00038,BCID-001037
+CUST-0039,Senger and Sons,gold,NA-West,mei.wong,A_CID_00039,BCID-001038
+CUST-0040,Monahan Inc,standard,EU-DACH,tomas.rivera,A_CID_00040,BCID-001039
+CUST-0041,"Wiegand, Konopelski and Keeling",standard,EU-DACH,lena.fischer,A_CID_00041,BCID-001040
+CUST-0042,"Reinger, Shields and Schiller",standard,NA-East,noah.murphy,A_CID_00042,BCID-001041
+CUST-0043,"Harber, Feil and Bailey",gold,EU-Nordics,priya.patel,A_CID_00043,BCID-001042
+CUST-0044,Dicki - Barrows,gold,NA-East,sara.bilal,A_CID_00044,BCID-001043
+CUST-0045,"Homenick, King and Feest",gold,EU-Nordics,priya.patel,A_CID_00045,BCID-001044
+CUST-0046,Zulauf - MacGyver,standard,NA-West,jordan.lopez,A_CID_00046,BCID-001045
+CUST-0047,Crooks Group,platinum,NA-East,mei.wong,A_CID_00047,BCID-001046
+CUST-0048,Muller - Monahan,gold,NA-East,jordan.lopez,A_CID_00048,BCID-001047
+CUST-0049,"Berge, Kassulke and Hartmann",platinum,NA-West,tomas.rivera,A_CID_00049,BCID-001048
+CUST-0050,Schmitt - Ledner,standard,NA-East,sara.bilal,A_CID_00050,BCID-001049
+CUST-0051,Hayes Group,gold,NA-East,priya.patel,A_CID_00051,BCID-001050
+CUST-0052,"Ruecker, Feeney and Miller",standard,NA-West,jordan.lopez,A_CID_00052,BCID-001051
+CUST-0053,Gorczany Inc,standard,NA-West,sara.bilal,A_CID_00053,BCID-001052
+CUST-0054,"Torphy, Mraz and Hilpert",gold,EU-DACH,tomas.rivera,A_CID_00054,BCID-001053
+CUST-0055,Renner - Daniel,standard,NA-East,jordan.lopez,A_CID_00055,BCID-001054
+CUST-0056,"Pacocha, Swift and Parker",standard,EU-Nordics,sara.bilal,A_CID_00056,BCID-001055
+CUST-0057,Harvey - Gorczany,standard,EU-DACH,mei.wong,A_CID_00057,BCID-001056
+CUST-0058,Dach Group,gold,NA-East,alex.kim,A_CID_00058,BCID-001057
+CUST-0059,Ullrich - Thiel,gold,EU-DACH,tomas.rivera,A_CID_00059,BCID-001058
+CUST-0060,"VonRueden, Bartoletti and Oberbrunner",standard,EU-Nordics,alex.kim,A_CID_00060,BCID-001059
+CUST-0061,"Littel, Hirthe and Kling",standard,APAC-JP,tomas.rivera,A_CID_00061,BCID-001060
+CUST-0062,Schuppe - Trantow,gold,NA-West,alex.kim,A_CID_00062,BCID-001061
+CUST-0063,"Boyle, Pfannerstill and Klocko",standard,EU-Nordics,noah.murphy,A_CID_00063,BCID-001062
+CUST-0064,Lockman and Sons,standard,NA-West,lena.fischer,A_CID_00064,BCID-001063
+CUST-0065,Reilly Group,standard,NA-East,mei.wong,A_CID_00065,BCID-001064
+CUST-0066,Larson - Schimmel,standard,EU-Nordics,noah.murphy,A_CID_00066,BCID-001065
+CUST-0067,"Keeling, Bernier and Bernhard",gold,NA-West,alex.kim,A_CID_00067,BCID-001066
+CUST-0068,Tremblay - Brekke,standard,EU-Nordics,sara.bilal,A_CID_00068,BCID-001067
+CUST-0069,Tromp LLC,gold,EU-DACH,priya.patel,A_CID_00069,BCID-001068
+CUST-0070,Hayes Group,standard,EU-DACH,mei.wong,A_CID_00070,BCID-001069
+CUST-0071,Dach - Oberbrunner,platinum,NA-West,sara.bilal,A_CID_00071,BCID-001070
+CUST-0072,Heathcote - Huels,gold,EU-Nordics,tomas.rivera,A_CID_00072,BCID-001071
+CUST-0073,Auer LLC,standard,EU-Nordics,noah.murphy,A_CID_00073,BCID-001072
+CUST-0074,"Lebsack, Wilderman and Christiansen",standard,NA-West,lena.fischer,A_CID_00074,BCID-001073
+CUST-0075,Hermiston Group,standard,NA-East,mei.wong,A_CID_00075,BCID-001074

@@ -1,0 +1,50 @@
+{
+  "name": "quantity_drift_01",
+  "description": "quantity_drift on standard tier NA-East: quantity 50 vs 35.",
+  "input": {
+    "exception": {
+      "id": "EX-quantity_drift-01",
+      "unified_order_id": "UO::CUST-0031::PO-QUANTITYDRIFT01",
+      "exception_type": "quantity_drift",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0031::PO-QUANTITYDRIFT01",
+      "customer_id": "CUST-0031",
+      "external_po": "PO-QUANTITYDRIFT01",
+      "source_a_ref": "ORD-A-000031",
+      "source_b_ref": "ORD-B-000031",
+      "a": {
+        "order_id": "ORD-A-000031",
+        "customer_id": "A_CID_00031",
+        "external_po": "PO-QUANTITYDRIFT01",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000031",
+        "customer_id": "BCID-001031",
+        "external_po": "PO-QUANTITYDRIFT01",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 35,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0031",
+      "name": "Fixture Co 31",
+      "tier": "standard",
+      "region": "NA-East",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "SplitOrder",
+  "expected_rationale": "Split into confirmed (35) and disputed (15) portions.",
+  "notes": "Above the quantity floor; SplitOrder is the canonical resolution."
+}

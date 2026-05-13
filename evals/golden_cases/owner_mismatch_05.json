@@ -1,0 +1,50 @@
+{
+  "name": "owner_mismatch_05",
+  "description": "owner_mismatch on gold tier EU-Nordics: owner alex.kim vs mei.wong.",
+  "input": {
+    "exception": {
+      "id": "EX-owner_mismatch-05",
+      "unified_order_id": "UO::CUST-0025::PO-OWNERMISMATCH05",
+      "exception_type": "owner_mismatch",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0025::PO-OWNERMISMATCH05",
+      "customer_id": "CUST-0025",
+      "external_po": "PO-OWNERMISMATCH05",
+      "source_a_ref": "ORD-A-000025",
+      "source_b_ref": "ORD-B-000025",
+      "a": {
+        "order_id": "ORD-A-000025",
+        "customer_id": "A_CID_00025",
+        "external_po": "PO-OWNERMISMATCH05",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000025",
+        "customer_id": "BCID-001025",
+        "external_po": "PO-OWNERMISMATCH05",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "mei.wong",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0025",
+      "name": "Fixture Co 25",
+      "tier": "gold",
+      "region": "EU-Nordics",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "AssignOwner",
+  "expected_rationale": "Both owners in the pool; route to primary_owner on gold account.",
+  "notes": "Customer-tier-aware tie-break."
+}

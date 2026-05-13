@@ -1,0 +1,21 @@
+{
+  "kind": "all_blocked",
+  "name": "manager_action_escalates_for_analyst",
+  "description": "Top action requires manager; analyst reviewer must escalate.",
+  "input": {
+    "reviewer_role": "analyst",
+    "recommendations": [
+      {
+        "action_type": "SplitOrder",
+        "policy_blocked": false,
+        "score": 0.82
+      },
+      {
+        "action_type": "EscalateToManager",
+        "policy_blocked": false,
+        "score": 0.3
+      }
+    ]
+  },
+  "expected_decision": "escalate"
+}

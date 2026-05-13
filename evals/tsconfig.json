@@ -1,0 +1,6 @@
+{
+  // AIP Evals workspace. Node runtime; runner.ts lands in task 6.3.
+  "extends": "../tsconfig.base.json",
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "dist", "golden_cases", "policy_regression"]
+}

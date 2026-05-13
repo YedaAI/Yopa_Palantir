@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-label="Yopa logo">
+  <!--
+    The mark reads as the architecture's core loop (docs/architecture.md
+    §"Yopa at a glance"): two systems-of-record disagree on the left and
+    right, two arrows converge inward, and the teal dot at the centre is the
+    unified, human-approved record — the ApprovalTask gate that every
+    writeback passes through (§6.1). The rounded outer square is the
+    governance boundary the agent never escapes.
+  -->
+  <rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="#5b8def" stroke-width="2"/>
+  <!-- Source A flowing inward from the left. -->
+  <path d="M6.5 11 L13 16 L6.5 21" fill="none" stroke="#5b8def" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Source B flowing inward from the right. -->
+  <path d="M25.5 11 L19 16 L25.5 21" fill="none" stroke="#5b8def" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- The unified, approved record at the convergence point. -->
+  <circle cx="16" cy="16" r="2.2" fill="#4ec3a3"/>
+</svg>

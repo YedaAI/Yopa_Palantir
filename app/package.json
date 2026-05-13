@@ -1,0 +1,32 @@
+{
+  "name": "@yopa/app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "React operator app over a generated OSDK fixture.",
+  "type": "module",
+  "scripts": {
+    "build-fixture": "node --import tsx scripts/build-fixture.ts",
+    "regenerate": "node --import tsx scripts/regenerate-recommendation.ts",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "exit 0"
+  },
+  "dependencies": {
+    "@yopa/functions": "workspace:*",
+    "@yopa/logic": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "tsx": "^4.19.2",
+    "vite": "^5.4.11"
+  }
+}

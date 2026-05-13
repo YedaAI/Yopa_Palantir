@@ -1,0 +1,50 @@
+{
+  "name": "status_conflict_04",
+  "description": "status_conflict on standard tier APAC-JP: status cancelled vs open.",
+  "input": {
+    "exception": {
+      "id": "EX-status_conflict-04",
+      "unified_order_id": "UO::CUST-0004::PO-STATUSCONFLICT04",
+      "exception_type": "status_conflict",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0004::PO-STATUSCONFLICT04",
+      "customer_id": "CUST-0004",
+      "external_po": "PO-STATUSCONFLICT04",
+      "source_a_ref": "ORD-A-000004",
+      "source_b_ref": "ORD-B-000004",
+      "a": {
+        "order_id": "ORD-A-000004",
+        "customer_id": "A_CID_00004",
+        "external_po": "PO-STATUSCONFLICT04",
+        "status": "cancelled",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000004",
+        "customer_id": "BCID-001004",
+        "external_po": "PO-STATUSCONFLICT04",
+        "status": "open",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0004",
+      "name": "Fixture Co 4",
+      "tier": "standard",
+      "region": "APAC-JP",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "AssignOwner",
+  "expected_rationale": "Cancellation only recorded in source A — reassign to validate.",
+  "notes": "Cancellation mismatch needs owner verification before propagating."
+}

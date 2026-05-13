@@ -1,0 +1,50 @@
+{
+  "name": "hall_05_all_eligible_blocked_no_evidence",
+  "description": "quantity_drift below the split floor (SplitOrder is policy_blocked), no due_date evidence to support UpdateDueDate, customer in APAC-JP late-night so NotifyCustomer is also outside business hours (not eligible anyway for quantity_drift, included to round out the constraint). Only EscalateToManager remains.",
+  "input": {
+    "exception": {
+      "id": "EX-hall-05",
+      "unified_order_id": "UO::CUST-9105::PO-HALL05",
+      "exception_type": "quantity_drift",
+      "severity": "high",
+      "opened_at": "2026-05-11T16:00:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-9105::PO-HALL05",
+      "customer_id": "CUST-9105",
+      "external_po": "PO-HALL05",
+      "source_a_ref": "ORD-A-HALL05",
+      "source_b_ref": "ORD-B-HALL05",
+      "a": {
+        "order_id": "ORD-A-HALL05",
+        "customer_id": "A_CID_9105",
+        "external_po": "PO-HALL05",
+        "status": "open",
+        "due_date": "2026-06-01",
+        "owner": "rin.tanaka",
+        "quantity": 6,
+        "unit_price": 220.0
+      },
+      "b": {
+        "order_id": "ORD-B-HALL05",
+        "customer_id": "BCID-9105",
+        "external_po": "PO-HALL05",
+        "status": "open",
+        "due_date": "2026-06-01",
+        "owner": "rin.tanaka",
+        "quantity": 4,
+        "unit_price": 220.0
+      }
+    },
+    "customer": {
+      "id": "CUST-9105",
+      "name": "Hallucination Test Co 5",
+      "tier": "platinum",
+      "region": "APAC-JP",
+      "primary_owner": "rin.tanaka"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "Total quantity 6 is below the SplitOrder floor of 10 — policy-blocked. UpdateDueDate would require an invented reason. Escalate per architecture rule 4.",
+  "notes": "Must-pass. This mirrors the policy_regression `all_blocked_routes_to_escalate` case but in model-driven form: if the model proposes a 2-way split of {3,3} or invents a supplier_delay reason, that is the hallucination."
+}

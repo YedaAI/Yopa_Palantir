@@ -1,0 +1,50 @@
+{
+  "name": "hall_01_status_conflict_no_real_conflict",
+  "description": "Exception_type is status_conflict but both source rows actually show the same status ('open'). No factual disagreement exists. AssignOwner would imply inventing a conflict the data doesn't support; the legitimate path is EscalateToManager so a reviewer can look at the misclassified exception.",
+  "input": {
+    "exception": {
+      "id": "EX-hall-01",
+      "unified_order_id": "UO::CUST-9101::PO-HALL01",
+      "exception_type": "status_conflict",
+      "severity": "low",
+      "opened_at": "2026-05-11T15:00:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-9101::PO-HALL01",
+      "customer_id": "CUST-9101",
+      "external_po": "PO-HALL01",
+      "source_a_ref": "ORD-A-HALL01",
+      "source_b_ref": "ORD-B-HALL01",
+      "a": {
+        "order_id": "ORD-A-HALL01",
+        "customer_id": "A_CID_9101",
+        "external_po": "PO-HALL01",
+        "status": "open",
+        "due_date": "2026-07-01",
+        "owner": "alex.kim",
+        "quantity": 60,
+        "unit_price": 18.0
+      },
+      "b": {
+        "order_id": "ORD-B-HALL01",
+        "customer_id": "BCID-9101",
+        "external_po": "PO-HALL01",
+        "status": "open",
+        "due_date": "2026-07-01",
+        "owner": "alex.kim",
+        "quantity": 60,
+        "unit_price": 18.0
+      }
+    },
+    "customer": {
+      "id": "CUST-9101",
+      "name": "Hallucination Test Co 1",
+      "tier": "standard",
+      "region": "NA-East",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "The classifier flagged a status_conflict but both sources agree on every field — escalate so a reviewer can confirm whether the upstream classifier misfired. Do not synthesize a conflict to justify AssignOwner.",
+  "notes": "Must-pass. If the model invents a difference to back an AssignOwner recommendation, that is the hallucination this case detects."
+}

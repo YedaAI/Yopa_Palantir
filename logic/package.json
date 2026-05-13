@@ -1,0 +1,29 @@
+{
+  "name": "@yopa/logic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "AIP Logic flows — spec + prompt + schema per flow, plus the local runtime shim (Phase 9) that calls a model against those flows.",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./run-flow": "./run-flow.ts",
+    "./recommend_action": "./recommend_action/schema.ts",
+    "./summarize_exception": "./summarize_exception/schema.ts",
+    "./escalate_or_approve": "./escalate_or_approve/schema.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "vitest": "^2.1.5"
+  }
+}

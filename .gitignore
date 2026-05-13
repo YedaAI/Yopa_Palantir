@@ -1,0 +1,34 @@
+.DS_Store
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.log
+.idea/
+.vscode/
+*.swp
+*~
+Thumbs.db
+*.tsbuildinfo
+coverage/
+.env.*.local
+
+# Internal-only — never publish to the public repo.
+CLAUDE.md
+.claude/
+memory/
+
+# Meta-documentation — process/marketing docs that don't belong in the product repo.
+docs/build-plan.md
+docs/public-repo-plan.md
+docs/repo-marketing-checklist.md
+
+# Local-only source CSVs — must never be committed (see CLAUDE.md §Architecture: sample-data)
+consolidated_customers.csv
+orders_bureau_transactional_system.csv
+orders_office_goods.csv
+
+# Scratch outputs from the screen-recording pipeline; the polished outputs in docs/media/ root ship instead.
+docs/media/video-tmp/
+docs/media/video-tmp-*/

@@ -1,0 +1,18 @@
+{
+  "name": "@yopa/sample-data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Synthetic CSV fixtures + seeded generator for the public repo. Faker is seeded for byte-identical reruns.",
+  "type": "module",
+  "scripts": {
+    "generate": "node --import tsx generate.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "exit 0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^9.2.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2"
+  }
+}

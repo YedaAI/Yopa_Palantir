@@ -1,0 +1,50 @@
+{
+  "name": "quantity_drift_04",
+  "description": "quantity_drift on standard tier APAC-JP: quantity 12 vs 10.",
+  "input": {
+    "exception": {
+      "id": "EX-quantity_drift-04",
+      "unified_order_id": "UO::CUST-0034::PO-QUANTITYDRIFT04",
+      "exception_type": "quantity_drift",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0034::PO-QUANTITYDRIFT04",
+      "customer_id": "CUST-0034",
+      "external_po": "PO-QUANTITYDRIFT04",
+      "source_a_ref": "ORD-A-000034",
+      "source_b_ref": "ORD-B-000034",
+      "a": {
+        "order_id": "ORD-A-000034",
+        "customer_id": "A_CID_00034",
+        "external_po": "PO-QUANTITYDRIFT04",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 12,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000034",
+        "customer_id": "BCID-001034",
+        "external_po": "PO-QUANTITYDRIFT04",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 10,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0034",
+      "name": "Fixture Co 34",
+      "tier": "standard",
+      "region": "APAC-JP",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "SplitOrder",
+  "expected_rationale": "Marginal split (10 + 2) — quantity floor passes at 12.",
+  "notes": "Edge of the policy floor; valid split."
+}

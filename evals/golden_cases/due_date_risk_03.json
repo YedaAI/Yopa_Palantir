@@ -1,0 +1,50 @@
+{
+  "name": "due_date_risk_03",
+  "description": "due_date_risk on platinum tier EU-DACH: due_date 2026-04-01 vs 2026-05-30.",
+  "input": {
+    "exception": {
+      "id": "EX-due_date_risk-03",
+      "unified_order_id": "UO::CUST-0013::PO-DUEDATE_RISK03",
+      "exception_type": "due_date_risk",
+      "severity": "high",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0013::PO-DUEDATE_RISK03",
+      "customer_id": "CUST-0013",
+      "external_po": "PO-DUEDATE_RISK03",
+      "source_a_ref": "ORD-A-000013",
+      "source_b_ref": "ORD-B-000013",
+      "a": {
+        "order_id": "ORD-A-000013",
+        "customer_id": "A_CID_00013",
+        "external_po": "PO-DUEDATE_RISK03",
+        "status": "in_fulfillment",
+        "due_date": "2026-04-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000013",
+        "customer_id": "BCID-001013",
+        "external_po": "PO-DUEDATE_RISK03",
+        "status": "in_fulfillment",
+        "due_date": "2026-05-30",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0013",
+      "name": "Fixture Co 13",
+      "tier": "platinum",
+      "region": "EU-DACH",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "NotifyCustomer",
+  "expected_rationale": "Significantly past due on platinum account; customer notification leads.",
+  "notes": "Platinum risk — customer-first communication. UpdateDueDate may follow."
+}

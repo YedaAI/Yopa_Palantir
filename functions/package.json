@@ -1,0 +1,25 @@
+{
+  "name": "@yopa/functions",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic Palantir Functions: matching, classification, policy checks, typed writeback. No LLM calls.",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./writeback": "./writeback/typed-actions.ts",
+    "./reconciliation": "./reconciliation/match.ts",
+    "./policy_checks": "./policy_checks/allow.ts",
+    "./types": "./types.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "vitest": "^2.1.5"
+  }
+}

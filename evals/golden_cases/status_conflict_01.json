@@ -1,0 +1,50 @@
+{
+  "name": "status_conflict_01",
+  "description": "status_conflict on standard tier NA-East: status shipped vs open.",
+  "input": {
+    "exception": {
+      "id": "EX-status_conflict-01",
+      "unified_order_id": "UO::CUST-0001::PO-STATUSCONFLICT01",
+      "exception_type": "status_conflict",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0001::PO-STATUSCONFLICT01",
+      "customer_id": "CUST-0001",
+      "external_po": "PO-STATUSCONFLICT01",
+      "source_a_ref": "ORD-A-000001",
+      "source_b_ref": "ORD-B-000001",
+      "a": {
+        "order_id": "ORD-A-000001",
+        "customer_id": "A_CID_00001",
+        "external_po": "PO-STATUSCONFLICT01",
+        "status": "shipped",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000001",
+        "customer_id": "BCID-001001",
+        "external_po": "PO-STATUSCONFLICT01",
+        "status": "open",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0001",
+      "name": "Fixture Co 1",
+      "tier": "standard",
+      "region": "NA-East",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "AssignOwner",
+  "expected_rationale": "Source A claims shipped; route to primary owner to confirm shipment evidence.",
+  "notes": "Low-severity standard-tier case. AssignOwner expected over escalation."
+}

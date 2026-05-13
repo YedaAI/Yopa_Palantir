@@ -1,0 +1,50 @@
+{
+  "name": "owner_mismatch_01",
+  "description": "owner_mismatch on standard tier NA-East: owner alex.kim vs priya.patel.",
+  "input": {
+    "exception": {
+      "id": "EX-owner_mismatch-01",
+      "unified_order_id": "UO::CUST-0021::PO-OWNERMISMATCH01",
+      "exception_type": "owner_mismatch",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0021::PO-OWNERMISMATCH01",
+      "customer_id": "CUST-0021",
+      "external_po": "PO-OWNERMISMATCH01",
+      "source_a_ref": "ORD-A-000021",
+      "source_b_ref": "ORD-B-000021",
+      "a": {
+        "order_id": "ORD-A-000021",
+        "customer_id": "A_CID_00021",
+        "external_po": "PO-OWNERMISMATCH01",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000021",
+        "customer_id": "BCID-001021",
+        "external_po": "PO-OWNERMISMATCH01",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "priya.patel",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0021",
+      "name": "Fixture Co 21",
+      "tier": "standard",
+      "region": "NA-East",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "AssignOwner",
+  "expected_rationale": "Adopt source A owner to align both systems.",
+  "notes": "Simple owner reconciliation — analyst-tier action."
+}

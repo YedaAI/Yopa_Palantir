@@ -1,0 +1,45 @@
+# Run the deterministic quality gates on every push / PR.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm -r lint
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Functions unit tests
+        run: pnpm --filter @yopa/functions test
+
+      - name: Eval smoke (policy-only, deterministic)
+        # Policy regression must run green without a model API key.
+        # `--policy-only` keeps CI out of the golden-cases path that needs
+        # ANTHROPIC_API_KEY.
+        run: pnpm --filter @yopa/evals eval:policy

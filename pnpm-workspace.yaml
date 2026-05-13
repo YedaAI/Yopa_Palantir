@@ -1,0 +1,12 @@
+# Workspace pointers for runnable surfaces. Ontology, logic, and automations are
+# markdown-only and stay outside the workspace set. sample-data joined as a
+# workspace in task 1.1 so its TypeScript generator gets the same strict
+# typecheck and lint treatment as the rest. See CLAUDE.md §Architecture for
+# the folder ↔ Palantir mapping.
+packages:
+  - "app"
+  - "functions"
+  - "evals"
+  - "sample-data"
+  - "logic"
+  - "examples"

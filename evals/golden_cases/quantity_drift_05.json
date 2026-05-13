@@ -1,0 +1,50 @@
+{
+  "name": "quantity_drift_05",
+  "description": "quantity_drift on gold tier EU-Nordics: quantity 100 vs 30.",
+  "input": {
+    "exception": {
+      "id": "EX-quantity_drift-05",
+      "unified_order_id": "UO::CUST-0035::PO-QUANTITYDRIFT05",
+      "exception_type": "quantity_drift",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0035::PO-QUANTITYDRIFT05",
+      "customer_id": "CUST-0035",
+      "external_po": "PO-QUANTITYDRIFT05",
+      "source_a_ref": "ORD-A-000035",
+      "source_b_ref": "ORD-B-000035",
+      "a": {
+        "order_id": "ORD-A-000035",
+        "customer_id": "A_CID_00035",
+        "external_po": "PO-QUANTITYDRIFT05",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 100,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000035",
+        "customer_id": "BCID-001035",
+        "external_po": "PO-QUANTITYDRIFT05",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "alex.kim",
+        "quantity": 30,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0035",
+      "name": "Fixture Co 35",
+      "tier": "gold",
+      "region": "EU-Nordics",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "UpdateDueDate",
+  "expected_rationale": "Large drift but supplier confirmation pending; shift due_date while investigating.",
+  "notes": "Alternative recommendation that prioritizes time before splitting."
+}

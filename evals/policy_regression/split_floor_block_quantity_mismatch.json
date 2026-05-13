@@ -1,0 +1,21 @@
+{
+  "kind": "policy",
+  "name": "split_floor_block_quantity_mismatch",
+  "description": "Splits do not conserve the original quantity — must block.",
+  "policy": "allowSplitOrder",
+  "input": {
+    "current_quantity": 100,
+    "splits": [
+      {
+        "quantity": 60
+      },
+      {
+        "quantity": 30
+      }
+    ]
+  },
+  "expected": {
+    "allow": false,
+    "reason_contains": "sum"
+  }
+}

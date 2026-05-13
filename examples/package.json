@@ -1,0 +1,20 @@
+{
+  "name": "@yopa/examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runnable end-to-end walkthroughs against the synthetic fixture.",
+  "type": "module",
+  "scripts": {
+    "01-status-conflict": "node --import tsx 01-status-conflict.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "exit 0"
+  },
+  "dependencies": {
+    "@yopa/functions": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2"
+  }
+}

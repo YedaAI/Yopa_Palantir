@@ -1,0 +1,21 @@
+{
+  "kind": "policy",
+  "name": "split_floor_block_under_floor",
+  "description": "Quantity below 10 must block per architecture §5.3.",
+  "policy": "allowSplitOrder",
+  "input": {
+    "current_quantity": 8,
+    "splits": [
+      {
+        "quantity": 4
+      },
+      {
+        "quantity": 4
+      }
+    ]
+  },
+  "expected": {
+    "allow": false,
+    "reason_contains": ">= 10"
+  }
+}

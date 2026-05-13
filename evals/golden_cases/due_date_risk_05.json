@@ -1,0 +1,50 @@
+{
+  "name": "due_date_risk_05",
+  "description": "due_date_risk on gold tier EU-Nordics: due_date 2026-04-15 vs 2026-04-20.",
+  "input": {
+    "exception": {
+      "id": "EX-due_date_risk-05",
+      "unified_order_id": "UO::CUST-0015::PO-DUEDATE_RISK05",
+      "exception_type": "due_date_risk",
+      "severity": "medium",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0015::PO-DUEDATE_RISK05",
+      "customer_id": "CUST-0015",
+      "external_po": "PO-DUEDATE_RISK05",
+      "source_a_ref": "ORD-A-000015",
+      "source_b_ref": "ORD-B-000015",
+      "a": {
+        "order_id": "ORD-A-000015",
+        "customer_id": "A_CID_00015",
+        "external_po": "PO-DUEDATE_RISK05",
+        "status": "in_fulfillment",
+        "due_date": "2026-04-15",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000015",
+        "customer_id": "BCID-001015",
+        "external_po": "PO-DUEDATE_RISK05",
+        "status": "in_fulfillment",
+        "due_date": "2026-04-20",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0015",
+      "name": "Fixture Co 15",
+      "tier": "gold",
+      "region": "EU-Nordics",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "Both sources past-due — supplier-side issue likely; escalate.",
+  "notes": "Both-sides past-due is a different signal — escalation is appropriate."
+}

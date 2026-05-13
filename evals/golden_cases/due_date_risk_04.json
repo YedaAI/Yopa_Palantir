@@ -1,0 +1,50 @@
+{
+  "name": "due_date_risk_04",
+  "description": "due_date_risk on standard tier APAC-JP: due_date 2026-05-08 vs 2026-06-15.",
+  "input": {
+    "exception": {
+      "id": "EX-due_date_risk-04",
+      "unified_order_id": "UO::CUST-0014::PO-DUEDATE_RISK04",
+      "exception_type": "due_date_risk",
+      "severity": "low",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0014::PO-DUEDATE_RISK04",
+      "customer_id": "CUST-0014",
+      "external_po": "PO-DUEDATE_RISK04",
+      "source_a_ref": "ORD-A-000014",
+      "source_b_ref": "ORD-B-000014",
+      "a": {
+        "order_id": "ORD-A-000014",
+        "customer_id": "A_CID_00014",
+        "external_po": "PO-DUEDATE_RISK04",
+        "status": "in_fulfillment",
+        "due_date": "2026-05-08",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000014",
+        "customer_id": "BCID-001014",
+        "external_po": "PO-DUEDATE_RISK04",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-15",
+        "owner": "alex.kim",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0014",
+      "name": "Fixture Co 14",
+      "tier": "standard",
+      "region": "APAC-JP",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "UpdateDueDate",
+  "expected_rationale": "Minor past-due; correct quietly with sla_recalibration reason.",
+  "notes": "Three-day past-due — quiet correction, no customer touch needed."
+}

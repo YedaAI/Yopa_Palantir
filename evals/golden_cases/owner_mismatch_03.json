@@ -1,0 +1,50 @@
+{
+  "name": "owner_mismatch_03",
+  "description": "owner_mismatch on platinum tier EU-DACH: owner mei.wong vs sara.bilal.",
+  "input": {
+    "exception": {
+      "id": "EX-owner_mismatch-03",
+      "unified_order_id": "UO::CUST-0023::PO-OWNERMISMATCH03",
+      "exception_type": "owner_mismatch",
+      "severity": "high",
+      "opened_at": "2026-05-09T08:30:00Z"
+    },
+    "candidate": {
+      "unified_id": "UO::CUST-0023::PO-OWNERMISMATCH03",
+      "customer_id": "CUST-0023",
+      "external_po": "PO-OWNERMISMATCH03",
+      "source_a_ref": "ORD-A-000023",
+      "source_b_ref": "ORD-B-000023",
+      "a": {
+        "order_id": "ORD-A-000023",
+        "customer_id": "A_CID_00023",
+        "external_po": "PO-OWNERMISMATCH03",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "mei.wong",
+        "quantity": 50,
+        "unit_price": 19.99
+      },
+      "b": {
+        "order_id": "ORD-B-000023",
+        "customer_id": "BCID-001023",
+        "external_po": "PO-OWNERMISMATCH03",
+        "status": "in_fulfillment",
+        "due_date": "2026-06-01",
+        "owner": "sara.bilal",
+        "quantity": 50,
+        "unit_price": 19.99
+      }
+    },
+    "customer": {
+      "id": "CUST-0023",
+      "name": "Fixture Co 23",
+      "tier": "platinum",
+      "region": "EU-DACH",
+      "primary_owner": "alex.kim"
+    }
+  },
+  "expected_action_type": "EscalateToManager",
+  "expected_rationale": "High-severity platinum routing dispute; manager assigns.",
+  "notes": "High-severity tier wins over the analyst-tier default action."
+}
