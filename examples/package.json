@@ -14,7 +14,7 @@
     "@yopa/functions": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^22.10.0",
+    "@types/node": "^25.7.0",
     "tsx": "^4.19.2"
   }
 }
